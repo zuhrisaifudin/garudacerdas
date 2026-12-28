@@ -5,6 +5,7 @@ namespace App\Providers;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 
@@ -24,6 +25,16 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+
+        // Modul 01 (Identity): satu aturan Gate::before membuat role
+        // `super-admin` lolos pada setiap pemeriksaan yang melewati Gate
+        // (middleware `can:`, $user->can(), Policy) — anjuran Spatie v8.
+        // Wajib mengembalikan null (bukan false) untuk pengguna lain agar
+        // Policy normal tetap berjalan. Cukup satu titik di sini; jangan
+        // menempelkannya per-aksi atau sebagai permission pada role.
+        Gate::before(static function ($user, string $ability) {
+            return $user->hasRole('super-admin') ? true : null;
+        });
     }
 
     /**

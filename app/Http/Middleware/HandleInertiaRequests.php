@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Application\Identity\Queries\GetCurrentUserPermissions;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,11 +36,24 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
+        // Modul 01 (Identity): satu query Application untuk roles + peta can.
+        // Bentuk auth.user bawaan starter dipertahankan utuh; `roles` pada
+        // user dan `can` pada auth ditambahkan secara aditif. `can` hanya
+        // pengendali tampilan — pengamanan sebenarnya middleware/Policy.
+        $data = $user === null
+            ? null
+            : app(GetCurrentUserPermissions::class)->handle((int) $user->getKey());
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user === null || $data === null
+                    ? $user
+                    : [...$user->toArray(), 'roles' => $data->roles],
+                'can' => $data?->can ?? [],
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

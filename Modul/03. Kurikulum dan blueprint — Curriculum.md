@@ -105,7 +105,8 @@ database/
 │  └─ *_create_blueprint_slots_table.php     [Baru — disebut di §8.03]
 ├─ seeders/Curriculum/
 │  ├─ CurriculumReferenceSeeder.php          [Baru] levels + subjects awal per jenjang
-│  └─ IndicatorSeeder.php                    [Baru] indikator awal dari tim akademik (data, bukan kode)
+│  ├─ IndicatorSeeder.php                    [Baru] indikator awal dari tim akademik (data, bukan kode)
+│  └─ CurriculumPermissionSeeder.php         [Baru] permission blueprint (guard web, §3.6)
 └─ factories/
    └─ …Factory.php                            [Baru seperlunya] untuk test blueprint
 
@@ -210,6 +211,8 @@ Permission Modul 03 (didaftarkan seeder konteks Curriculum sendiri, pola yang sa
 | `curriculum.blueprints.create` | koordinator | membuat draf |
 | `curriculum.blueprints.update` | koordinator | mengubah slot draf |
 | `curriculum.blueprints.publish` | koordinator | menerbitkan (mengunci) versi |
+
+Permission di atas didaftarkan `CurriculumPermissionSeeder` — terpisah dari seeder data referensi di atas — mengikuti pola Modul 01 §5.2: `curriculum.blueprints.view` diberikan aditif ke `koordinator`, `guru`, `ahli-mapel`, dan `psikolog` ("peran akademik pembaca"); tiga permission sisanya khusus `koordinator`. Role-role itu sendiri pemiliknya `RolePermissionSeeder` Modul 01 (matriks §5.3).
 
 ### 3.7 Pengujian
 

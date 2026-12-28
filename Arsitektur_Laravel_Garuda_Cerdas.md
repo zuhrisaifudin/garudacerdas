@@ -257,9 +257,9 @@ Arsip **Starter_Modul_Garuda_Cerdas.zip** adalah *scaffold pembelajaran* dua alu
 Langkah pemasangan:
 
 1. Siapkan aplikasi Laravel dengan starter kit React/Inertia, autentikasi web, dan Vite. Jika melanjutkan situs lama (garudacerdas.id), audit `composer.lock`, `package.json`, versi PHP, resolver halaman, dan tabel akun sebelum menyalin.
-2. Pasang `spatie/laravel-permission` versi kompatibel; tambahkan trait `HasRoles` pada model `User`. Daftarkan `App\Providers\QuestionBankServiceProvider::class` (dan provider konteks lain) ke `bootstrap/providers.php`.
+2. Pasang `spatie/laravel-permission:^8.0`; publikasikan konfigurasi dan migration-nya, pastikan teams nonaktif (`'teams' => false`, desain Modul 01 §5.1), lalu tambahkan trait `HasRoles` pada model `User`. Daftarkan `App\Providers\QuestionBankServiceProvider::class` (dan provider konteks lain) ke `bootstrap/providers.php`.
 3. Di `routes/web.php` tambahkan `require __DIR__.'/web/question-bank.php';` agar grup web menangani sesi, CSRF, dan error form. Samakan resolver halaman dengan folder `resources/js/pages` berhuruf kecil (Linux).
-4. Jalankan `php artisan migrate`, `php artisan db:seed --class=QuestionBankPermissionSeeder`, lalu `php artisan route:list --path=bank`. Build aset dengan skrip proyek, login sebagai guru, buka `/bank-soal/ringkasan`.
+4. Jalankan `php artisan migrate`, lalu seeder permission: `php artisan db:seed` menjalankan orkestrasi `DatabaseSeeder` (role/permission inti Modul 01 §3.8 dan seeder tiap konteks), atau satu konteks saja mis. `php artisan db:seed --class=QuestionBankPermissionSeeder`. Lanjutkan `php artisan route:list --path=bank`. Build aset dengan skrip proyek, login sebagai guru, buka `/bank-soal/ringkasan`.
 5. Verifikasi dengan dua guru berjumlah kiriman berbeda: masing-masing hanya melihat hitungannya sendiri. Akun tanpa izin → 403; tamu → login. Periksa navigasi via `Link` dan akses langsung setelah refresh.
 6. Migrasikan controller lama per alur: pindahkan validasi ke Form Request, ekstrak putusan reviewer ke *use case*, lalu pindahkan aturan publikasi & konflik versi ke objek domain saat kurasi dua pihak dibangun. Pertahankan URL, nama permission, data migration, dan nama halaman lama selama migrasi agar tidak mengganggu pengguna.
 
@@ -482,4 +482,4 @@ Acuan nomor, cakupan, dependensi, dan kriteria selesai adalah tabel **Peta modul
 - Harry Es Pant, [Implementing Domain-Driven Architecture in Laravel](https://medium.com/@harryespant/implementing-domain-driven-architecture-in-laravel-setup-advantages-and-practical-use-cases-5eac6dfeffaa).
 - Inertia, [How It Works](https://inertiajs.com/how-it-works).
 - [Laravel Starter Kits](https://laravel.com/docs/starter-kits).
-- [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission/).
+- [Spatie Laravel Permission v8](https://spatie.be/docs/laravel-permission/v8/introduction) — acuan versi `^8.0` (rincian seeding pada dokumen turunan Modul 01 §3.8/§5).

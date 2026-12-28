@@ -265,6 +265,8 @@ Menu/layout dari Modul 01 tidak berubah cara kerjanya: item menu baru (mis. *Per
 | `guardians.invite` | operator sekolah | mengirim undangan wali |
 | `roster.import` / `roster.view` | operator sekolah | pratinjau/konfirmasi impor dan lihat roster |
 
+Role `wali` dan `operator-sekolah` (nama kanonis matriks Modul 01 §5.3) sudah dibuat `RolePermissionSeeder` Modul 01; perluasan di sini mendaftarkan permission Modul 02 secara **aditif** — `firstOrCreate` + `givePermissionTo`, cache Spatie dikosongkan sebelum/sesudah — mengikuti pola wajib Modul 01 §5.2, tanpa `syncPermissions` pada role bersama.
+
 ### 3.7 Pengujian
 
 | Berkas | Yang dibuktikan |

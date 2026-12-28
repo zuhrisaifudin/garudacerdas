@@ -62,7 +62,7 @@ Arsip **Starter_Modul_Garuda_Cerdas.zip** berisi implementasi awal dua alur: gur
 ### Memasang ke aplikasi Laravel
 
 1. Siapkan aplikasi Laravel dengan **starter kit React/Inertia**, autentikasi web dan Vite. Jika melanjutkan situs lama, periksa composer.lock, package.json, versi PHP dan resolver halaman sebelum menyalin. Arsip adalah tambahan source, sehingga file login dan konfigurasi aplikasi induk tetap digunakan.
-2. Pasang Spatie Laravel Permission dengan versi kompatibel (`composer require spatie/laravel-permission`). Untuk instalasi baru, publikasikan konfigurasi dan migration dengan `php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"`. Tambahkan trait `Spatie\Permission\Traits\HasRoles` pada model User. Jika sudah memakai Spatie, gunakan konfigurasi yang ada.
+2. Pasang Spatie Laravel Permission v8 (`composer require spatie/laravel-permission:^8.0`); pada instalasi baru pastikan fitur teams tetap nonaktif (`'teams' => false` di `config/permission.php`). Rancangan role, permission, dan seeder kanonisnya ada pada dokumen turunan Modul 01 §3.8/§5. Untuk instalasi baru, publikasikan konfigurasi dan migration dengan `php artisan vendor:publish --provider="Spatie\Permission\PermissionServiceProvider"`. Tambahkan trait `Spatie\Permission\Traits\HasRoles` pada model User. Jika sudah memakai Spatie, gunakan konfigurasi yang ada.
 3. Salin isi arsip mengikuti jalur folder. Tambahkan baris berikut di akhir `routes/web.php` dalam blok PHP agar group web menangani sesi, CSRF, dan error form.
 
 ```php
@@ -97,5 +97,5 @@ Payload kandidat memuat indicator_code, type, stem, options, answer_key, hints, 
 
 - [Laravel Starter Kits](https://laravel.com/docs/starter-kits)
 - [Inertia Partial Reloads](https://inertiajs.com/partial-reloads)
-- [Spatie Laravel Permission](https://spatie.be/docs/laravel-permission/)
+- [Spatie Laravel Permission v8](https://spatie.be/docs/laravel-permission/v8/introduction)
 

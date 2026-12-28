@@ -197,3 +197,32 @@ Gunakan 403 untuk hak akses ditolak, 409 untuk konflik status/revisi, 422 untuk 
 
 **Acuan anggaran.** Proposal hlm. 15–18 mengusulkan CAPEX Rp2.081,5 juta, termasuk Rp610 juta untuk bank soal awal, serta OPEX tetap Rp2.670,2 juta per tahun. Kebutuhan awal Rp3,42 miliar mencakup cadangan modal kerja. Gunakan angka ini sebagai dasar persetujuan; ukur dampak generator AI melalui biaya model, waktu guru, waktu kurasi, jumlah revisi dan biaya total per butir aktif sebelum mengubah RAB.
 
+## 11. Lampiran: pelacakan keselarasan dengan Proposal (pedoman)
+
+Dokumen ini diturunkan dari *Proposal Garuda Cerdas Try Out TKA* (Desember 2026, 18 halaman). Tabel berikut memverifikasi bahwa setiap angka dan cakupan produk di atas bersumber dari proposal, sehingga rancangan teknis **selaras** dengan pedoman. Item yang bukan dari proposal ditandai sebagai *usulan implementasi* (wewenang lead teknis/pemilik produk) agar batas keputusan tidak kabur.
+
+| Topik | Nilai di rancangan teknis | Acuan proposal | Status |
+|---|---|---|---|
+| Dana awal | Rp3,42 miliar = CAPEX Rp2,08 miliar + cadangan modal kerja Rp1,34 miliar | hlm. 2, 18 | Sesuai |
+| CAPEX | Rp2.081,5 juta (bank soal Rp610 juta) | hlm. 2, 15 | Sesuai |
+| OPEX tetap | Rp2.670,2 juta/tahun (Rp222,5 juta/bulan) | hlm. 2, 16 | Sesuai |
+| Bank soal awal | 5.500 butir (SD 1.000 + SMP 1.000 + SMA wajib 1.500 + SMA pilihan 2.000) | hlm. 2, 5 | Sesuai |
+| Format SD/SMP | Matematika & Bahasa Indonesia; 30 soal, 75 menit | hlm. 5 | Sesuai |
+| Format SMA wajib | Bahasa Indonesia, Bahasa Inggris, Matematika; 30 bahasa / 25 Matematika; 75 menit | hlm. 5 | Sesuai |
+| Format SMA pilihan | Pilih 2 dari 8 mapel awal; 60 menit | hlm. 5 | Sesuai |
+| Harga tes | Rp20.000 (SD/SMP) / Rp25.000 (SMA) per paket | hlm. 8 | Sesuai |
+| Voucher | Rp12.000 (sekolah) / Rp0 (gratis) per tes; sekali pakai, masa berlaku | hlm. 8, 14 | Sesuai |
+| Fee bank soal | Guru Rp60.000, psikolog Rp15.000, ahli mapel Rp25.000 per soal lolos | hlm. 9 | Sesuai |
+| Bimbingan online/offline | Rp200.000 / Rp450.000 per siswa per bulan; 8×90 menit; 20/15 siswa; honor Rp150.000 / Rp175.000 per sesi | hlm. 10 | Sesuai |
+| Konseling | Rp200.000 per sesi 60 menit; wali dapat ikut; honor Rp130.000 per sesi | hlm. 10 | Sesuai |
+| Testing center | Rp50.000 per peserta; lab 30 kursi; 2 proktor; honor Rp300.000 per sesi; target 60 sesi/tahun | hlm. 11 | Sesuai |
+| Jadwal | Pilot gratis Maret 2027; bimbingan online Juli & offline September; mobile; kelas online/offline | hlm. 13 | Sesuai |
+| Profil per jenjang | SD literasi/numerasi; SMP arah SMA/SMK + saran mapel; SMA 3–5 prodi | hlm. 7 | Sesuai |
+| Data anak & PP Tunas | Fitur opsional, izin khusus, telaah hukum, bukan untuk iklan | hlm. 14 | Sesuai |
+| Voucher sekolah | Dibayar dari anggaran sekolah/sponsor, tidak ditagih ke siswa | hlm. 14 | Sesuai |
+| Situs warisan | Baru halaman masuk & registrasi SMA per 22 Desember | hlm. 12 | Sesuai |
+| Urutan 60 hari | Pekan 1–2 audit kode → Pekan 9 pilot gratis | hlm. 18 | Sesuai |
+| Target kapasitas | 10.000 peserta serentak, dibuktikan uji beban | hlm. 12 | Sesuai |
+
+**Batas keputusan (usulan implementasi, bukan dari proposal).** Item berikut adalah keputusan rancangan aplikasi, bukan angka proposal, dan tetap mengikuti proposal sebagai pedoman: pilihan tumpukan (Laravel + React/Inertia, PostgreSQL, Redis/Queue, storage objek privat); aturan penilaian pilot (benar=1, salah/kosong=0; skor kompetensi = 100 × poin diperoleh / poin maksimum); struktur folder Laravel sembilan domain bisnis (lihat *Arsitektur_Laravel_Garuda_Cerdas.md*); nama tabel, endpoint, dan kontrak HTTP; serta kebijakan dispensasi insiden jawaban terlambat. Lead teknis menetapkan versi Laravel/PHP/Inertia/Spatie setelah audit situs warisan.
+

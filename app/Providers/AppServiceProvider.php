@@ -2,8 +2,11 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Gate;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Facades\Date;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -17,21 +20,31 @@ class AppServiceProvider extends ServiceProvider
 
     /**
      * Bootstrap any application services.
-     *
-     * Super-admin (anjuran Spatie v8): satu aturan Gate::before membuat
-     * role `super-admin` lolos pada setiap pemeriksaan yang melewati Gate
-     * (middleware `can:`, $user->can(), Policy) tanpa permission langsung.
-     * Wajib mengembalikan null (bukan false) untuk pengguna lain agar
-     * Policy normal tetap berjalan.
-     *
-     * CATATAN PENGGABUNGAN: bila AppServiceProvider hasil starter kit
-     * sudah berisi logika boot() lain, gabungkan metode ini ke dalamnya —
-     * jangan menimpa isi starter begitu saja.
      */
     public function boot(): void
     {
-        Gate::before(static function ($user, string $ability) {
-            return $user->hasRole('super-admin') ? true : null;
-        });
+        $this->configureDefaults();
+    }
+
+    /**
+     * Configure default behaviors for production-ready applications.
+     */
+    protected function configureDefaults(): void
+    {
+        Date::use(CarbonImmutable::class);
+
+        DB::prohibitDestructiveCommands(
+            app()->isProduction(),
+        );
+
+        Password::defaults(fn (): ?Password => app()->isProduction()
+            ? Password::min(12)
+                ->mixedCase()
+                ->letters()
+                ->numbers()
+                ->symbols()
+                ->uncompromised()
+            : null,
+        );
     }
 }

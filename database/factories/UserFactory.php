@@ -2,10 +2,12 @@
 
 namespace Database\Factories;
 
+use App\Enums\Identity\PortalRole;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use Spatie\Permission\Models\Role;
 
 /**
  * @extends Factory<User>
@@ -56,5 +58,72 @@ class UserFactory extends Factory
             'two_factor_recovery_codes' => encrypt(json_encode(['recovery-code-1'])),
             'two_factor_confirmed_at' => now(),
         ]);
+    }
+
+    public function superAdmin(): static
+    {
+        return $this->withPortalRole(PortalRole::SuperAdmin);
+    }
+
+    public function admin(): static
+    {
+        return $this->withPortalRole(PortalRole::Admin);
+    }
+
+    public function koordinator(): static
+    {
+        return $this->withPortalRole(PortalRole::Koordinator);
+    }
+
+    public function guru(): static
+    {
+        return $this->withPortalRole(PortalRole::Guru);
+    }
+
+    public function ahliMapel(): static
+    {
+        return $this->withPortalRole(PortalRole::AhliMapel);
+    }
+
+    public function psikolog(): static
+    {
+        return $this->withPortalRole(PortalRole::Psikolog);
+    }
+
+    public function siswa(): static
+    {
+        return $this->withPortalRole(PortalRole::Siswa);
+    }
+
+    public function wali(): static
+    {
+        return $this->withPortalRole(PortalRole::Wali);
+    }
+
+    public function operatorSekolah(): static
+    {
+        return $this->withPortalRole(PortalRole::OperatorSekolah);
+    }
+
+    public function tutor(): static
+    {
+        return $this->withPortalRole(PortalRole::Tutor);
+    }
+
+    public function proktor(): static
+    {
+        return $this->withPortalRole(PortalRole::Proktor);
+    }
+
+    public function bendahara(): static
+    {
+        return $this->withPortalRole(PortalRole::Bendahara);
+    }
+
+    private function withPortalRole(PortalRole $role): static
+    {
+        return $this->afterCreating(function (User $user) use ($role): void {
+            $user->assignRole(Role::firstOrCreate(['name' => $role->value, 'guard_name' => 'web']));
+        });
     }
 }

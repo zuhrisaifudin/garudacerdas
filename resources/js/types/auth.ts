@@ -1,17 +1,10 @@
-export type User = {
-    id: number;
-    name: string;
-    email: string;
-    avatar?: string;
-    email_verified_at: string | null;
-    two_factor_enabled?: boolean;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
-};
+import type { AuthenticatedUser, PermissionMap } from '@/types/identity';
+
+export type User = AuthenticatedUser;
 
 export type Auth = {
-    user: User;
+    user: User | null;
+    can: PermissionMap;
 };
 
 export type TwoFactorSetupData = {
